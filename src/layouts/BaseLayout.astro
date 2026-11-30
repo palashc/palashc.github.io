@@ -16,6 +16,8 @@ interface Props {
   tags?: string[];
   /** Optional JSON-LD structured data object(s) to embed. */
   jsonLd?: object | object[];
+  /** Overrides the canonical URL (e.g. a mirrored post pointing at the original). */
+  canonicalUrl?: string;
 }
 
 const {
@@ -27,11 +29,13 @@ const {
   modifiedTime,
   tags = [],
   jsonLd,
+  canonicalUrl,
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const pageDesc = description ?? SITE.description;
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const canonical =
+  canonicalUrl ?? new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = new URL(image, Astro.site).toString();
 const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---

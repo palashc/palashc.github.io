@@ -13,6 +13,9 @@ const blog = defineCollection({
     order: z.number().optional(),
     // Optional GitHub repo link, rendered as a button under the post title.
     repo: z.string().url().optional(),
+    // Set when the post is a mirror of an article first published elsewhere;
+    // becomes the page's <link rel="canonical"> so search engines credit the original.
+    canonicalUrl: z.string().url().optional(),
     draft: z.boolean().default(false),
   }),
 });

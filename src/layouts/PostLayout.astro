@@ -19,10 +19,12 @@ interface Props {
   updated?: Date;
   tags?: string[];
   repo?: string;
+  /** Original URL when this post mirrors an article published elsewhere. */
+  canonicalUrl?: string;
   series?: SeriesContext | null;
 }
 
-const { title, description, date, updated, tags = [], repo, series } =
+const { title, description, date, updated, tags = [], repo, canonicalUrl, series } =
   Astro.props;
 const repoLabel = repo
   ? repo.replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "")
@@ -33,9 +35,11 @@ const fmt = (d: Date) =>
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC",
   });
 
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const canonical =
+  canonicalUrl ?? new URL(Astro.url.pathname, Astro.site).toString();
 const blogPostingLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -59,6 +63,7 @@ const blogPostingLd = {
   modifiedTime={updated}
   tags={tags}
   jsonLd={blogPostingLd}
+  canonicalUrl={canonicalUrl}
 >
   <article>
     <header class="mb-8">

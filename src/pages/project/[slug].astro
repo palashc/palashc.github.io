@@ -13,7 +13,7 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 const date = new Date(project.date);
 const fmt = (d: Date) =>
-  d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const codeRepo = project.links.find((l) => l.label === "Code")?.href;
